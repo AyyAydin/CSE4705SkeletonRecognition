@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Raw datasets
+data/raw/
+*.zip
+*.mat
+
+# Model checkpoints
+*.pth
+*.pt
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+Thumbs.db
