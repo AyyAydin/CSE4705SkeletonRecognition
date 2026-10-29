@@ -1,0 +1,22 @@
+# Deep Learning
+torch
+torchvision
+
+# Data Processing
+numpy
+scipy
+pandas
+
+# Machine Learning & Evaluation
+scikit-learn
+
+# Visualization
+matplotlib
+seaborn
+
+# Training Utilities
+tqdm
+
+# Jupyter Notebooks (Optional)
+jupyter
+ipykernel
