@@ -1,24 +1,22 @@
-# Virtual environment
+# Python environment
 .venv/
 venv/
-
-# Python cache
 __pycache__/
 *.pyc
 
-# Raw datasets
+# Datasets
 data/raw/
-*.zip
+data/processed/
 *.mat
 *.npz
+*.zip
 
-# Model checkpoints
-*.pth
+# Trained models
 *.pt
+*.pth
 
-# Environment variables
+# Private information
 .env
 
-# System files
-.DS_Store
-Thumbs.db
+# Jupyter temporary files
+.ipynb_checkpoints/
