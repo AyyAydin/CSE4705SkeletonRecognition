@@ -197,12 +197,12 @@ class SimCLR(nn.Module):
 
     def __init__(
         self,
-        projection_dim=64
+        projection_dim=64, num_joints=20
     ):
         super().__init__()
 
         # Same encoder architecture as supervised ST-GCN
-        self.encoder = STGCNEncoder()
+        self.encoder = STGCNEncoder(num_joints)
 
         self.projector = ProjectionHead(
             input_dim=self.encoder.feature_dim,

@@ -1,0 +1,76 @@
+{
+  "pretrain_loss": [
+    3.0843183371153744,
+    2.6348136473785746,
+    2.4953922060402958
+  ],
+  "seed": 42,
+  "pretrain_epochs": 3,
+  "classifier_epochs": 3,
+  "runs": [
+    {
+      "method": "supervised",
+      "fraction": 0.1,
+      "labels": 27,
+      "best_epoch": 1,
+      "validation": {
+        "loss": 3.3024518843050354,
+        "accuracy": 0.037037037037037035,
+        "macro_f1": 0.0026455026455026454
+      },
+      "test": {
+        "loss": 3.302148510688959,
+        "accuracy": 0.037209302325581395,
+        "macro_f1": 0.0026573658860654377
+      }
+    },
+    {
+      "method": "simclr_finetune",
+      "fraction": 0.1,
+      "labels": 27,
+      "best_epoch": 1,
+      "validation": {
+        "loss": 3.3248843351999917,
+        "accuracy": 0.037037037037037035,
+        "macro_f1": 0.00937123169681309
+      },
+      "test": {
+        "loss": 3.3572264383005543,
+        "accuracy": 0.020930232558139535,
+        "macro_f1": 0.0035460992907801418
+      }
+    },
+    {
+      "method": "supervised",
+      "fraction": 1.0,
+      "labels": 323,
+      "best_epoch": 3,
+      "validation": {
+        "loss": 3.077787505255805,
+        "accuracy": 0.12962962962962962,
+        "macro_f1": 0.054371950209583506
+      },
+      "test": {
+        "loss": 3.0793660219325574,
+        "accuracy": 0.11395348837209303,
+        "macro_f1": 0.05160562915018644
+      }
+    },
+    {
+      "method": "simclr_finetune",
+      "fraction": 1.0,
+      "labels": 323,
+      "best_epoch": 3,
+      "validation": {
+        "loss": 2.71209888988071,
+        "accuracy": 0.25925925925925924,
+        "macro_f1": 0.1788667299778411
+      },
+      "test": {
+        "loss": 2.76509811157404,
+        "accuracy": 0.2186046511627907,
+        "macro_f1": 0.1576124808835204
+      }
+    }
+  ]
+}

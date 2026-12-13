@@ -2,8 +2,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
-from dataset import load_dataset
-from preprocess import preprocess_skeleton
+
 
 
 # UTD-MHAD skeleton connections (0-based joint indices)
@@ -82,12 +81,5 @@ def visualize_skeleton(skeleton, frame=0, action=None):
 
 if __name__ == "__main__":
 
-    sequences, labels, subjects = load_dataset()
-
-    skeleton = preprocess_skeleton(sequences[0])
-
-    visualize_skeleton(
-        skeleton,
-        frame=20,
-        action=labels[0] + 1
-    )
+    data = np.load("data/processed/utd_mhad.npz")
+    visualize_skeleton(data["X_train"][0], frame=20, action=int(data["y_train"][0])+1)

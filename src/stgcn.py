@@ -13,6 +13,8 @@ BONES = [
 ]
 
 
+NTU_BONES = [(a-1,b-1) for a,b in [(1,2),(2,21),(3,21),(4,3),(5,21),(6,5),(7,6),(8,7),(9,21),(10,9),(11,10),(12,11),(13,1),(14,13),(15,14),(16,15),(17,1),(18,17),(19,18),(20,19),(22,23),(23,8),(24,25),(25,12)]]
+
 def make_adj(num_joints=20):
     """
     Create normalized adjacency matrix for skeleton graph.
@@ -20,7 +22,7 @@ def make_adj(num_joints=20):
 
     adjacency = torch.eye(num_joints)
 
-    for i, j in BONES:
+    for i, j in (NTU_BONES if num_joints == 25 else BONES):
         adjacency[i, j] = 1
         adjacency[j, i] = 1
 
@@ -111,12 +113,12 @@ class STGCNEncoder(nn.Module):
     Output: (N, 64)
     """
 
-    def __init__(self):
+    def __init__(self, num_joints=20):
         super().__init__()
 
         self.register_buffer(
             "adjacency",
-            make_adj()
+            make_adj(num_joints)
         )
 
         self.blocks = nn.ModuleList([
@@ -132,6 +134,7 @@ class STGCNEncoder(nn.Module):
         N, C, T, V, M = x.shape
 
         # Rearrange skeleton dimensions
+        present = x.abs().sum(dim=(1,2,3)).gt(0).to(x.dtype)
         x = x.permute(0, 4, 1, 2, 3)
 
         x = x.reshape(N * M, C, T, V)
@@ -144,7 +147,7 @@ class STGCNEncoder(nn.Module):
         x = x.mean(dim=(2, 3))
 
         # Average features across people
-        x = x.reshape(N, M, -1).mean(dim=1)
+        x = (x.reshape(N, M, -1) * present.unsqueeze(-1)).sum(dim=1) / present.sum(dim=1,keepdim=True).clamp_min(1)
 
         return x
 
@@ -154,10 +157,10 @@ class STGCN(nn.Module):
     Supervised ST-GCN action classifier.
     """
 
-    def __init__(self, num_classes=27):
+    def __init__(self, num_classes=27, num_joints=20):
         super().__init__()
 
-        self.encoder = STGCNEncoder()
+        self.encoder = STGCNEncoder(num_joints)
 
         self.classifier = nn.Linear(
             self.encoder.feature_dim,
